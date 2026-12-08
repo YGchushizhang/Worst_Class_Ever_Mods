@@ -1,0 +1,33 @@
+# 第三方角色模型与派生文件（不要提交）
+*.blend
+*.blend1
+*.vrm
+*.fbx
+*.obj
+*.glb
+*.gltf
+*.mesh
+*.bin
+*.pose
+*.zip
+*.7z
+*.rar
+
+# 第三方音乐/音效
+*.mp3
+*.wav
+*.ogg
+
+# 构建产物
+**/obj/
+**/bin/
+*.pdb
+*.cache
+
+# 反编译游戏代码 / 解包配置（不随仓库分发）
+mod开发/_decomp/
+mod开发/_tools/config_extract/
+mod开发/_tools/pylibs/
+
+# 本地日志
+*.log

@@ -1,0 +1,14 @@
+{
+  "id": "fatfish.student",
+  "name": "大肥鱼学生类型",
+  "description": "注册大肥鱼学生类型、外观与开局随机替换规则到核心「多角色切换键」，由核心统一分配随机替换并循环切换外观。",
+  "author": "local",
+  "version": "1.1.0",
+  "apiVersion": 1,
+  "assembly": "FatFishStudent.dll",
+  "entryType": "FatFishStudent.ModEntry",
+  "dependencies": [
+    { "id": "multirole.key" }
+  ],
+  "tags": ["student", "model"]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "student.parkour",
+  "name": "学生老师跑跳",
+  "description": "学生可以奔跑（左 Shift）和跳跃（空格）；老师同样可以跳跃，但奔跑保持原版、不加速。",
+  "author": "local",
+  "version": "1.2.0",
+  "apiVersion": 1,
+  "assembly": "StudentParkour.dll",
+  "entryType": "StudentParkour.ModEntry",
+  "tags": ["movement", "student", "teacher"]
+}

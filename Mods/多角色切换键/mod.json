@@ -1,0 +1,11 @@
+{
+  "id": "multirole.key",
+  "name": "多角色切换键",
+  "description": "核心框架：统一管理角色 mod 的老师/学生类型注册、外观与开局随机替换规则、技能独立配置（房间设置条目）、查询接口、按键路由与切换键。道具等非角色 mod 不经过核心。",
+  "author": "local",
+  "version": "2.2.0",
+  "apiVersion": 1,
+  "assembly": "MultiRoleKey.dll",
+  "entryType": "MultiRoleKey.ModEntry",
+  "tags": ["prefab", "keybind", "core"]
+}

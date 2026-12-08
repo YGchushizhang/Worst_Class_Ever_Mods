@@ -1,0 +1,14 @@
+{
+  "id": "lanling.stealth",
+  "name": "兰陵王道具",
+  "description": "新增道具「秘技隐匿」：圆牌造型，使用后完全隐身 10 秒（模型消失，非原版隐身效果）；隐身期间靠近老师时，老师屏幕底部会闪烁感叹号警示。",
+  "author": "local",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "assembly": "LanlingStealth.dll",
+  "entryType": "LanlingStealth.ModEntry",
+  "dependencies": [
+    { "id": "mod.message.hub" }
+  ],
+  "tags": ["item", "prefab", "ui"]
+}

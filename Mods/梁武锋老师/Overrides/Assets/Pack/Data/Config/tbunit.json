@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1003,
+    "name": "梁武锋",
+    "Type": 1,
+    "SubType": 101,
+    "modelPath": "Assets/Pack/Model/Unit/Player/Model_Teacher.prefab",
+    "iconPath": "",
+    "ExtraInterectDistance": 0
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "id": "keep.selection",
+  "name": "保持选择",
+  "description": "创建房间时自动恢复上一次使用的房间规则（默认/自定义页签、各规则值与道具权重）。仅影响房主，客户端会随房主规则同步。",
+  "author": "local",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "assembly": "KeepSelection.dll",
+  "entryType": "KeepSelection.ModEntry",
+  "tags": ["quality-of-life"]
+}

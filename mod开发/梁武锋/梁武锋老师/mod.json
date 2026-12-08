@@ -1,0 +1,14 @@
+{
+  "id": "liangwufeng.teacher",
+  "name": "梁武锋老师",
+  "description": "新增老师类型梁武锋：左键普攻挥拳（蓄力 3 秒放杀鲸霸拳鲸鱼虚影）、右键锻炼做俯卧撑提升体力，移动时播放自定义走路动作；杀鲸霸拳能击落无人机。",
+  "author": "local",
+  "version": "1.3.0",
+  "apiVersion": 1,
+  "assembly": "LiangWufeng.dll",
+  "entryType": "LiangWufeng.ModEntry",
+  "dependencies": [
+    { "id": "multirole.key" }
+  ],
+  "tags": ["teacher", "model", "skill"]
+}

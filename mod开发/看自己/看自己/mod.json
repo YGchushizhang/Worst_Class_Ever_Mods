@@ -1,0 +1,11 @@
+{
+  "id": "selfview.panel",
+  "name": "看自己",
+  "description": "屏幕左上角实时显示玩家当前的建模姿态，正面朝向屏幕并带描边。",
+  "author": "local",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "assembly": "SelfView.dll",
+  "entryType": "SelfView.ModEntry",
+  "tags": ["ui"]
+}

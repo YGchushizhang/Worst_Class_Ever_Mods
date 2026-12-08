@@ -1,0 +1,31 @@
+[
+  {
+    "Id": 6102,
+    "Name": "item_name6102",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      1,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  }
+]

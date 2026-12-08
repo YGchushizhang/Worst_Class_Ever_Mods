@@ -1,0 +1,11 @@
+[
+  {
+    "id": 2101,
+    "name": "大肥鱼",
+    "Type": 2,
+    "SubType": 202,
+    "modelPath": "Assets/Pack/Model/Unit/Player/Model_StudentNPC.prefab",
+    "iconPath": "",
+    "ExtraInterectDistance": 0
+  }
+]

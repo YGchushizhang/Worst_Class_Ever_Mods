@@ -1,0 +1,11 @@
+{
+  "id": "void.collision",
+  "name": "虚空碰撞",
+  "description": "让老师和学生（含NPC）无视掉落在地上的零食（Food 601）的碰撞体积；零食仍可被瞄准拾取。",
+  "author": "local",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "assembly": "VoidCollision.dll",
+  "entryType": "VoidCollision.ModEntry",
+  "tags": ["gameplay"]
+}

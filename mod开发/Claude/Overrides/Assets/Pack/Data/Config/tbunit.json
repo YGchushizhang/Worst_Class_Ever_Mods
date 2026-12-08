@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1004,
+    "name": "Claude",
+    "Type": 1,
+    "SubType": 101,
+    "modelPath": "Assets/Pack/Model/Unit/Player/Model_Teacher.prefab",
+    "iconPath": "",
+    "ExtraInterectDistance": 0
+  }
+]

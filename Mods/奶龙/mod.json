@@ -1,0 +1,11 @@
+{
+  "id": "nailong.teacher",
+  "name": "奶龙老师",
+  "description": "按切换键把男老师（Model_Teacher.prefab）变成奶龙，联机同步；女老师不受影响。模型文件 nailong.vrm 放在本文件夹，切换键默认 F10，可在「键位设置」里修改。",
+  "author": "local",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "assembly": "NailongTeacher.dll",
+  "entryType": "NailongTeacher.ModEntry",
+  "tags": ["teacher", "model"]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "solo.mode",
+  "name": "单人模式",
+  "description": "单人也能按上课铃开课：单人老师局里把任意一名学生（含NPC）绑上罚站柱即获胜；单人学生局无老师。主要用于本地测试其他 mod，不影响多人联机。",
+  "author": "local",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "assembly": "SoloMode.dll",
+  "entryType": "SoloMode.ModEntry",
+  "tags": ["debug"]
+}

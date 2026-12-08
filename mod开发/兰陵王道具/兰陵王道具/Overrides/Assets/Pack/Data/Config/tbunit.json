@@ -1,0 +1,11 @@
+[
+  {
+    "id": 6102,
+    "name": "秘技隐匿",
+    "Type": 6,
+    "SubType": 614,
+    "modelPath": "Assets/Pack/Model/Content/SimpleObject/cola/prefab/YinShen.prefab",
+    "iconPath": "",
+    "ExtraInterectDistance": 0
+  }
+]

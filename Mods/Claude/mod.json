@@ -1,0 +1,14 @@
+{
+  "id": "claude.teacher",
+  "name": "Claude老师",
+  "description": "新增老师类型 Claude：左键普攻为原版粉笔，右键「封号」朝准星方向攻击一名学生，击晕与其同一种角色模型的全部学生；技能体力消耗与冷却已注册到核心并显示在房间设置。",
+  "author": "local",
+  "version": "1.1.0",
+  "apiVersion": 1,
+  "assembly": "ClaudeMod.dll",
+  "entryType": "ClaudeMod.ModEntry",
+  "dependencies": [
+    { "id": "multirole.key" }
+  ],
+  "tags": ["teacher", "model", "skill"]
+}

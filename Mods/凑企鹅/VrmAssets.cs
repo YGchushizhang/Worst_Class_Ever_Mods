@@ -1,0 +1,97 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+namespace PenguinStudent;
+
+/// <summary>加载 penguin.vrm 模板并按需克隆实例。</summary>
+public static class VrmAssets
+{
+    private static string s_path;
+
+    private static GltfModel s_template;
+
+    private static bool s_failed;
+
+    private static string s_error;
+
+    public static string LastError => s_error;
+
+    public static void Configure(string path)
+    {
+        if (s_path != path)
+        {
+            s_path = path;
+            s_template = null;
+            s_failed = false;
+            s_error = null;
+        }
+    }
+
+    public static GltfModel Acquire()
+    {
+        if (s_template == null && !s_failed)
+        {
+            LoadTemplate();
+        }
+        return s_template == null ? null : Clone(s_template);
+    }
+
+    private static void LoadTemplate()
+    {
+        s_error = null;
+        if (string.IsNullOrEmpty(s_path) || !File.Exists(s_path))
+        {
+            s_failed = true;
+            s_error = "找不到 VRM 文件：" + s_path;
+            Debug.LogError("[凑企鹅] " + s_error);
+            return;
+        }
+        try
+        {
+            s_template = GltfLoader.Load(s_path);
+            s_template.Root.gameObject.SetActive(false);
+            UnityEngine.Object.DontDestroyOnLoad(s_template.Root.gameObject);
+            Debug.Log("[凑企鹅] 模型加载成功：" + s_path + "，humanoid 骨骼 " + s_template.HumanBones.Count + " 根");
+        }
+        catch (Exception ex)
+        {
+            s_failed = true;
+            s_error = ex.GetBaseException().Message;
+            Debug.LogError("[凑企鹅] VRM 加载失败：" + ex);
+        }
+    }
+
+    private static GltfModel Clone(GltfModel template)
+    {
+        GameObject clone = UnityEngine.Object.Instantiate(template.Root.gameObject);
+        clone.name = "PenguinModel";
+        clone.SetActive(true);
+        Dictionary<string, Transform> byName = new Dictionary<string, Transform>(StringComparer.Ordinal);
+        foreach (Transform child in clone.GetComponentsInChildren<Transform>(true))
+        {
+            byName[child.name] = child;
+        }
+        GltfModel model = new GltfModel
+        {
+            Root = clone.transform,
+            NodeNames = template.NodeNames,
+            HeadNode = template.HeadNode,
+            HipsNode = template.HipsNode
+        };
+        model.Nodes = new Transform[template.Nodes.Length];
+        for (int i = 0; i < template.Nodes.Length; i++)
+        {
+            if (template.Nodes[i] != null && byName.TryGetValue(template.Nodes[i].name, out Transform found))
+            {
+                model.Nodes[i] = found;
+            }
+        }
+        foreach (KeyValuePair<string, int> pair in template.HumanBones)
+        {
+            model.HumanBones[pair.Key] = pair.Value;
+        }
+        return model;
+    }
+}

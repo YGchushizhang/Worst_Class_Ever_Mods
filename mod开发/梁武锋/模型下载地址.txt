@@ -3,14 +3,12 @@
 来源：模之屋
 下载：https://www.aplaybox.com/details/model/D7ZxEWGZw5Pm
 
-说明：
-- 源包（梁圣_by_糕冷阿影_*.zip）内没有附带授权/使用条款文件。
-- 请在下载页查看作者说明，或联系作者确认是否允许再分发。
-- 本仓库/本 MOD 包不包含角色模型文件。
+作者配布规则：
+- 禁止商用
+- 允许二次配布
+- 允许修改模型
+- 使用需书写完整借物表
+- 允许用于制作视频之外的用途
 
-运行所需文件（请自行从原模型导出/放入 Mods\梁武锋老师\）：
-model.mesh、model.jpg、fish.mesh、shark.mesh、shark_tex.png、shield.mesh、
-punch.pose、punch_verts.bin、exercise_verts.bin、walk_verts.bin、
-fire_body.bin、fire_hands.bin、fire_orb.bin、fire_anchors.bin
-
-仅供本地自用，不要提交到公开仓库或再次分享。
+本仓库/本 MOD 包已包含模型文件（作者允许二次配布）。
+发布视频、图片或其它作品时，请保留完整借物表并注明模型作者「糕冷阿影」。

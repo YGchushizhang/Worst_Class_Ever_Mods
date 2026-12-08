@@ -19,6 +19,29 @@
 !mod开发/Claude/Claude/claude.mesh
 !mod开发/Claude/src/claude.mesh
 
+# 梁武锋模型：作者允许二次配布，需完整借物表、禁止商用
+!Mods/梁武锋老师/*.mesh
+!Mods/梁武锋老师/*.bin
+!Mods/梁武锋老师/*.pose
+!Mods/梁武锋老师/model.jpg
+!Mods/梁武锋老师/shark_tex.png
+!mod开发/梁武锋/*.blend
+!mod开发/梁武锋/梁圣_by_糕冷阿影_*.zip
+!mod开发/梁武锋/src/*.mesh
+!mod开发/梁武锋/src/*.bin
+!mod开发/梁武锋/src/*.pose
+!mod开发/梁武锋/src/model.jpg
+!mod开发/梁武锋/src/shark_tex.png
+!mod开发/梁武锋/_model/**
+!mod开发/梁武锋/杀鲸霸拳/**
+!mod开发/梁武锋/火焰特效/*.blend
+!mod开发/梁武锋/火焰特效/*.png
+!mod开发/梁武锋/LiangWufeng/*.mesh
+!mod开发/梁武锋/LiangWufeng/*.bin
+!mod开发/梁武锋/LiangWufeng/*.pose
+!mod开发/梁武锋/LiangWufeng/model.jpg
+!mod开发/梁武锋/LiangWufeng/shark_tex.png
+
 # 第三方音乐/音效
 *.mp3
 *.wav

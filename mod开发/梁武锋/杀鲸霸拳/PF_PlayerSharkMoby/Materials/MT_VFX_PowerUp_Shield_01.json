@@ -1,0 +1,484 @@
+{
+  "m_Shader": {
+    "Name": "",
+    "IsNull": false,
+    "m_FileID": 1,
+    "m_PathID": 1
+  },
+  "m_ValidKeywords": [
+    "APPLY_RGB_COLOR_VERTEX",
+    "BLENDMODE_ADDITIVE",
+    "EXTENDED_PARTICLES",
+    "NOISEUV",
+    "NOISE_TEXTURE_ALPHA"
+  ],
+  "m_InvalidKeywords": [
+    "DISSOLVE_NONE",
+    "_ALPHAPREMULTIPLY_ON",
+    "_COLORADDSUBDIFF_ON"
+  ],
+  "m_SavedProperties": {
+    "m_TexEnvs": [
+      {
+        "Key": "_ColorRamp",
+        "Value": {
+          "m_Texture": {
+            "Name": "",
+            "IsNull": true,
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "m_Offset": {
+            "X": 0.0,
+            "Y": 0.0
+          }
+        }
+      },
+      {
+        "Key": "_MainTex",
+        "Value": {
+          "m_Texture": {
+            "Name": "FX_TX_Hexagons_01",
+            "IsNull": false,
+            "m_FileID": 2,
+            "m_PathID": 1
+          },
+          "m_Scale": {
+            "X": 1.5,
+            "Y": 1.0
+          },
+          "m_Offset": {
+            "X": 0.0,
+            "Y": 0.0
+          }
+        }
+      },
+      {
+        "Key": "_NoiseTex",
+        "Value": {
+          "m_Texture": {
+            "Name": "Noise_01",
+            "IsNull": false,
+            "m_FileID": 3,
+            "m_PathID": 1
+          },
+          "m_Scale": {
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "m_Offset": {
+            "X": 0.0,
+            "Y": 0.0
+          }
+        }
+      }
+    ],
+    "m_Ints": [],
+    "m_Floats": [
+      {
+        "Key": "BlendMode",
+        "Value": 0.0
+      },
+      {
+        "Key": "_ABOffset",
+        "Value": 0.0
+      },
+      {
+        "Key": "_Alpha",
+        "Value": 1.0
+      },
+      {
+        "Key": "_BlendOp",
+        "Value": 0.0
+      },
+      {
+        "Key": "_BumpScale",
+        "Value": 1.0
+      },
+      {
+        "Key": "_CameraFadingEnabled",
+        "Value": 0.0
+      },
+      {
+        "Key": "_CameraFarFadeDistance",
+        "Value": 2.0
+      },
+      {
+        "Key": "_CameraNearFadeDistance",
+        "Value": 1.0
+      },
+      {
+        "Key": "_ColorMode",
+        "Value": 1.0
+      },
+      {
+        "Key": "_ColorMultiplier",
+        "Value": 0.460000008
+      },
+      {
+        "Key": "_Cull",
+        "Value": 2.0
+      },
+      {
+        "Key": "_Cutoff",
+        "Value": 0.5
+      },
+      {
+        "Key": "_DetailNormalMapScale",
+        "Value": 1.0
+      },
+      {
+        "Key": "_DistortionBlend",
+        "Value": 0.5
+      },
+      {
+        "Key": "_DistortionEnabled",
+        "Value": 0.0
+      },
+      {
+        "Key": "_DistortionStrength",
+        "Value": 1.0
+      },
+      {
+        "Key": "_DistortionStrengthScaled",
+        "Value": 0.0
+      },
+      {
+        "Key": "_DstBlend",
+        "Value": 1.0
+      },
+      {
+        "Key": "_EmissionEnabled",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EmissionSaturation",
+        "Value": 1.0
+      },
+      {
+        "Key": "_EmissivePower",
+        "Value": 1.0
+      },
+      {
+        "Key": "_EnableAlphaDissolve",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableAutomaticPanning",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableColorRamp",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableColorTint",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableColorVertex",
+        "Value": 1.0
+      },
+      {
+        "Key": "_EnableDissolveVertexColorAlpha",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableEmissivePower",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableExtendedParticles",
+        "Value": 1.0
+      },
+      {
+        "Key": "_EnableFlowMap",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableNoiseTexture",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableNoiseTextureAlpha",
+        "Value": 1.0
+      },
+      {
+        "Key": "_EnableNoiseTextureDissolve",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableNoiseTextureEmission",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableNoiseUV",
+        "Value": 1.0
+      },
+      {
+        "Key": "_FlipbookMode",
+        "Value": 0.0
+      },
+      {
+        "Key": "_FresnelOpacity",
+        "Value": 1.24000001
+      },
+      {
+        "Key": "_FresnelPower",
+        "Value": 1.46000004
+      },
+      {
+        "Key": "_FresnelScale",
+        "Value": 3.44000006
+      },
+      {
+        "Key": "_GlobalAlpha",
+        "Value": 1.0
+      },
+      {
+        "Key": "_GlossMapScale",
+        "Value": 1.0
+      },
+      {
+        "Key": "_Glossiness",
+        "Value": 0.5
+      },
+      {
+        "Key": "_GlossyReflections",
+        "Value": 1.0
+      },
+      {
+        "Key": "_LightingEnabled",
+        "Value": 0.0
+      },
+      {
+        "Key": "_MainMaxOpacity",
+        "Value": 0.400000006
+      },
+      {
+        "Key": "_MainMinOpacity",
+        "Value": 0.330000013
+      },
+      {
+        "Key": "_MainTextureOpacity",
+        "Value": 0.300000012
+      },
+      {
+        "Key": "_MaxOpacity",
+        "Value": 1.0
+      },
+      {
+        "Key": "_Metallic",
+        "Value": 0.0
+      },
+      {
+        "Key": "_MinOpacity",
+        "Value": 0.400000006
+      },
+      {
+        "Key": "_Mode",
+        "Value": 3.0
+      },
+      {
+        "Key": "_OcclusionStrength",
+        "Value": 1.0
+      },
+      {
+        "Key": "_Opacity",
+        "Value": 0.419999987
+      },
+      {
+        "Key": "_OpacitySaturation",
+        "Value": 1.14999998
+      },
+      {
+        "Key": "_Parallax",
+        "Value": 0.0199999996
+      },
+      {
+        "Key": "_SmoothnessTextureChannel",
+        "Value": 0.0
+      },
+      {
+        "Key": "_SoftParticlesEnabled",
+        "Value": 0.0
+      },
+      {
+        "Key": "_SoftParticlesFarFadeDistance",
+        "Value": 1.0
+      },
+      {
+        "Key": "_SoftParticlesNearFadeDistance",
+        "Value": 0.0
+      },
+      {
+        "Key": "_SpecularHighlights",
+        "Value": 1.0
+      },
+      {
+        "Key": "_Speed",
+        "Value": 0.980000019
+      },
+      {
+        "Key": "_SpeedMain",
+        "Value": 1.23099995
+      },
+      {
+        "Key": "_SrcBlend",
+        "Value": 5.0
+      },
+      {
+        "Key": "_Tiling",
+        "Value": 0.519999981
+      },
+      {
+        "Key": "_UVSec",
+        "Value": 0.0
+      },
+      {
+        "Key": "_ZTest",
+        "Value": 2.0
+      },
+      {
+        "Key": "_ZWrite",
+        "Value": 0.0
+      },
+      {
+        "Key": "__dirty",
+        "Value": 0.0
+      },
+      {
+        "Key": "_o",
+        "Value": 0.119999997
+      }
+    ],
+    "m_Colors": [
+      {
+        "Key": "_BasicColor",
+        "Value": {
+          "R": 0.250980377,
+          "G": 1.0,
+          "B": 0.496551007,
+          "A": 0.5
+        }
+      },
+      {
+        "Key": "_CameraFadeParams",
+        "Value": {
+          "R": 0.0,
+          "G": "Infinity",
+          "B": 0.0,
+          "A": 0.0
+        }
+      },
+      {
+        "Key": "_Color",
+        "Value": {
+          "R": 0.202830195,
+          "G": 0.85189873,
+          "B": 1.0,
+          "A": 1.0
+        }
+      },
+      {
+        "Key": "_ColorAddSubDiff",
+        "Value": {
+          "R": 1.0,
+          "G": 0.0,
+          "B": 0.0,
+          "A": 0.0
+        }
+      },
+      {
+        "Key": "_DissolveStep",
+        "Value": {
+          "R": 0.0,
+          "G": 1.0,
+          "B": 0.0,
+          "A": 0.0
+        }
+      },
+      {
+        "Key": "_EmissionColor",
+        "Value": {
+          "R": 0.0,
+          "G": 0.0,
+          "B": 0.0,
+          "A": 1.0
+        }
+      },
+      {
+        "Key": "_FresnelColor",
+        "Value": {
+          "R": 0.183962286,
+          "G": 0.871888638,
+          "B": 1.0,
+          "A": 0.0
+        }
+      },
+      {
+        "Key": "_NoisePanning",
+        "Value": {
+          "R": 0.540000021,
+          "G": 0.109999999,
+          "B": 0.0,
+          "A": 0.0
+        }
+      },
+      {
+        "Key": "_Panner",
+        "Value": {
+          "R": 0.0299999993,
+          "G": -0.00999999978,
+          "B": 0.0,
+          "A": 0.0
+        }
+      },
+      {
+        "Key": "_Panning",
+        "Value": {
+          "R": 0.0599999987,
+          "G": 0.0,
+          "B": 0.0,
+          "A": 0.0
+        }
+      },
+      {
+        "Key": "_SaturatedColor",
+        "Value": {
+          "R": 0.721698105,
+          "G": 1.0,
+          "B": 0.849070489,
+          "A": 0.5
+        }
+      },
+      {
+        "Key": "_SoftParticleFadeParams",
+        "Value": {
+          "R": 0.0,
+          "G": 0.0,
+          "B": 0.0,
+          "A": 0.0
+        }
+      },
+      {
+        "Key": "_TintColor",
+        "Value": {
+          "R": 1.0,
+          "G": 1.0,
+          "B": 1.0,
+          "A": 0.5
+        }
+      }
+    ]
+  },
+  "m_Name": "MT_VFX_PowerUp_Shield_01",
+  "m_PathID": 1,
+  "type": "Material",
+  "classID": 21,
+  "byteSize": 2544
+}

@@ -6,8 +6,18 @@
 - 模型：Claude
 - 模型提供/转换：SheepyLord
 - 原始角色设计：ZipZipPipe（2026）
-- 来源平台：模之屋（原始压缩包 `Claude_by_SheepyLord_*.7z` 留在作者本地，未上传）
+- 来源平台：模之屋
+- 下载页：https://www.aplaybox.com/details/model/mri6OEFZsGPq
+- 原始压缩包 `Claude_by_SheepyLord_*.7z` 留在作者本地，未上传
 - 原 readme 列出的作者：ChatGPT 6.2 Astra / Claude Mythos 5.2 / Hacker403 / SheepyLord / Yunrang
+
+## 配布规则（作者页面）
+
+- 禁止商用
+- 允许二次配布
+- 允许修改模型
+- 使用需书写完整借物表
+- 允许用于制作视频之外的用途
 
 ## 许可
 

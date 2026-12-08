@@ -1,0 +1,423 @@
+{
+  "m_Shader": {
+    "Name": "",
+    "IsNull": false,
+    "m_FileID": 1,
+    "m_PathID": 9
+  },
+  "m_ValidKeywords": [
+    "CAUSTICS_ON"
+  ],
+  "m_InvalidKeywords": [],
+  "m_SavedProperties": {
+    "m_TexEnvs": [
+      {
+        "Key": "_AlphaMaskTex",
+        "Value": {
+          "m_Texture": {
+            "Name": "",
+            "IsNull": true,
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "m_Offset": {
+            "X": 0.0,
+            "Y": 0.0
+          }
+        }
+      },
+      {
+        "Key": "_BlendedTex",
+        "Value": {
+          "m_Texture": {
+            "Name": "",
+            "IsNull": true,
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "m_Offset": {
+            "X": 0.0,
+            "Y": 0.0
+          }
+        }
+      },
+      {
+        "Key": "_CausticTex",
+        "Value": {
+          "m_Texture": {
+            "Name": "caustics",
+            "IsNull": false,
+            "m_FileID": 2,
+            "m_PathID": 1
+          },
+          "m_Scale": {
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "m_Offset": {
+            "X": 0.0,
+            "Y": 0.0
+          }
+        }
+      },
+      {
+        "Key": "_ColorMaskTex",
+        "Value": {
+          "m_Texture": {
+            "Name": "",
+            "IsNull": true,
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "m_Offset": {
+            "X": 0.0,
+            "Y": 0.0
+          }
+        }
+      },
+      {
+        "Key": "_DissolveTex",
+        "Value": {
+          "m_Texture": {
+            "Name": "",
+            "IsNull": true,
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "m_Offset": {
+            "X": 0.0,
+            "Y": 0.0
+          }
+        }
+      },
+      {
+        "Key": "_EmissionMaskTexture",
+        "Value": {
+          "m_Texture": {
+            "Name": "",
+            "IsNull": true,
+            "m_FileID": 0,
+            "m_PathID": 0
+          },
+          "m_Scale": {
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "m_Offset": {
+            "X": 0.0,
+            "Y": 0.0
+          }
+        }
+      },
+      {
+        "Key": "_MainTex",
+        "Value": {
+          "m_Texture": {
+            "Name": "TEX_shark_mobydick",
+            "IsNull": false,
+            "m_FileID": 3,
+            "m_PathID": 1
+          },
+          "m_Scale": {
+            "X": 1.0,
+            "Y": 1.0
+          },
+          "m_Offset": {
+            "X": 0.0,
+            "Y": 0.0
+          }
+        }
+      }
+    ],
+    "m_Ints": [],
+    "m_Floats": [
+      {
+        "Key": "_Alpha",
+        "Value": 1.0
+      },
+      {
+        "Key": "_AmbientLight",
+        "Value": 0.75
+      },
+      {
+        "Key": "_BlendValue",
+        "Value": 0.0
+      },
+      {
+        "Key": "_BumpScale",
+        "Value": 1.0
+      },
+      {
+        "Key": "_CausticsIntensity",
+        "Value": 1.0
+      },
+      {
+        "Key": "_CloakingIntensity",
+        "Value": 1.0
+      },
+      {
+        "Key": "_CloakingRimSize",
+        "Value": 1.0
+      },
+      {
+        "Key": "_Cutoff",
+        "Value": 0.5
+      },
+      {
+        "Key": "_DetailNormalMapScale",
+        "Value": 1.0
+      },
+      {
+        "Key": "_DissolveAmount",
+        "Value": 0.0
+      },
+      {
+        "Key": "_DissolveBorder",
+        "Value": 0.100000001
+      },
+      {
+        "Key": "_DissolveRadius",
+        "Value": 1.0
+      },
+      {
+        "Key": "_DstBlend",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EmissionIntensity",
+        "Value": 1.0
+      },
+      {
+        "Key": "_EnableActionLine",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableAlphaMask",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableBlending",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableCaustics",
+        "Value": 1.0
+      },
+      {
+        "Key": "_EnableCloaking",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableColoredParts",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableCutOut",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableCutOutCircular",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableDissolve",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableEmission",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableFresnel",
+        "Value": 0.0
+      },
+      {
+        "Key": "_EnableSurface",
+        "Value": 0.0
+      },
+      {
+        "Key": "_FresnelIntensity",
+        "Value": 1.0
+      },
+      {
+        "Key": "_Glossiness",
+        "Value": 0.5
+      },
+      {
+        "Key": "_LightingIntensity",
+        "Value": 0.0
+      },
+      {
+        "Key": "_Metallic",
+        "Value": 0.0
+      },
+      {
+        "Key": "_Mode",
+        "Value": 0.0
+      },
+      {
+        "Key": "_OcclusionStrength",
+        "Value": 1.0
+      },
+      {
+        "Key": "_Parallax",
+        "Value": 0.0199999996
+      },
+      {
+        "Key": "_Radius",
+        "Value": 0.0
+      },
+      {
+        "Key": "_SrcBlend",
+        "Value": 1.0
+      },
+      {
+        "Key": "_TintIntensity",
+        "Value": 0.0
+      },
+      {
+        "Key": "_TintMultiply",
+        "Value": 0.0
+      },
+      {
+        "Key": "_UVSec",
+        "Value": 0.0
+      },
+      {
+        "Key": "_ZWrite",
+        "Value": 1.0
+      }
+    ],
+    "m_Colors": [
+      {
+        "Key": "_CloakingColor",
+        "Value": {
+          "R": 1.0,
+          "G": 1.0,
+          "B": 1.0,
+          "A": 1.0
+        }
+      },
+      {
+        "Key": "_Color",
+        "Value": {
+          "R": 0.588235319,
+          "G": 0.588235319,
+          "B": 0.588235319,
+          "A": 1.0
+        }
+      },
+      {
+        "Key": "_ColorB",
+        "Value": {
+          "R": 1.0,
+          "G": 1.0,
+          "B": 1.0,
+          "A": 1.0
+        }
+      },
+      {
+        "Key": "_ColorG",
+        "Value": {
+          "R": 1.0,
+          "G": 1.0,
+          "B": 1.0,
+          "A": 1.0
+        }
+      },
+      {
+        "Key": "_ColorR",
+        "Value": {
+          "R": 1.0,
+          "G": 1.0,
+          "B": 1.0,
+          "A": 1.0
+        }
+      },
+      {
+        "Key": "_DissolveColor",
+        "Value": {
+          "R": 1.0,
+          "G": 1.0,
+          "B": 1.0,
+          "A": 1.0
+        }
+      },
+      {
+        "Key": "_DissolvePosition",
+        "Value": {
+          "R": 0.0,
+          "G": 0.0,
+          "B": 0.0,
+          "A": 0.0
+        }
+      },
+      {
+        "Key": "_EmissionColor",
+        "Value": {
+          "R": 0.0,
+          "G": 0.0,
+          "B": 0.0,
+          "A": 1.0
+        }
+      },
+      {
+        "Key": "_FresnelColor",
+        "Value": {
+          "R": 0.0,
+          "G": 0.0,
+          "B": 0.0,
+          "A": 1.0
+        }
+      },
+      {
+        "Key": "_PlaneNormal",
+        "Value": {
+          "R": 0.0,
+          "G": 0.0,
+          "B": 0.0,
+          "A": 0.0
+        }
+      },
+      {
+        "Key": "_PlanePosition",
+        "Value": {
+          "R": 0.0,
+          "G": 0.0,
+          "B": 0.0,
+          "A": 0.0
+        }
+      },
+      {
+        "Key": "_Tint",
+        "Value": {
+          "R": 1.0,
+          "G": 1.0,
+          "B": 1.0,
+          "A": 1.0
+        }
+      }
+    ]
+  },
+  "m_Name": "MAT_shark_mobydick",
+  "m_PathID": 1,
+  "type": "Material",
+  "classID": 21,
+  "byteSize": 1720
+}

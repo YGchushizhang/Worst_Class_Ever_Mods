@@ -22,7 +22,7 @@
       <Private>false</Private>
     </Reference>
     <Reference Include="ModMessageHub">
-      <HintPath>..\..\MOD消息中枢\MOD消息中枢\ModMessageHub.dll</HintPath>
+      <HintPath>..\..\道具Mod消息中枢\道具Mod消息中枢\ModMessageHub.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>

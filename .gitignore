@@ -1,4 +1,4 @@
-# 第三方角色模型与派生文件（不要提交）
+# 第三方角色模型与派生文件（默认不提交）
 *.blend
 *.blend1
 *.vrm
@@ -12,6 +12,12 @@
 *.zip
 *.7z
 *.rar
+
+# Claude 模型：CC BY-NC-SA 4.0，允许带署名再分发
+!Mods/Claude/claude.mesh
+!mod开发/Claude/claude_绑定.blend
+!mod开发/Claude/Claude/claude.mesh
+!mod开发/Claude/src/claude.mesh
 
 # 第三方音乐/音效
 *.mp3

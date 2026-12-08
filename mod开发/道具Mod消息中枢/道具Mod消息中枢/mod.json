@@ -1,6 +1,6 @@
 {
   "id": "mod.message.hub",
-  "name": "MOD消息中枢",
+  "name": "道具Mod消息中枢",
   "description": "前置 MOD：为其它 MOD 提供统一的联机消息频道，集中管理消息前缀、房主广播、客户端转发与频道回调，避免各个 MOD 争抢改名消息前缀。",
   "author": "local",
   "version": "1.0.0",

@@ -15,7 +15,7 @@
 | 反编译参考 | `mod开发\_decomp\ACS\Assembly-CSharp.decompiled.cs` |
 | 基础配置表提取 | `mod开发\_tools\config_extract\` |
 | 道具实例工程 | `mod开发\兰陵王道具\` |
-| 统一消息前置 | `mod开发\MOD消息中枢\`（mod id：`mod.message.hub`） |
+| 统一消息前置 | `mod开发\道具Mod消息中枢\`（mod id：`mod.message.hub`） |
 | 老师/模型类 MOD 示例 | `mod开发\梁武锋\`、`mod开发\大肥鱼\`、`mod开发\看自己\` |
 
 编译工程模板（`src\Xxx.csproj`）：
@@ -259,7 +259,7 @@ internal static class PatchMyItemEffect
 
 ### 3.3 联机消息：统一使用前置 ModMessageHub
 
-不要自己抢改名消息前缀，统一依赖前置 `mod.message.hub`（工程：`mod开发\MOD消息中枢`），由它集中处理前缀、房主广播、客户端转发和频道分发。
+不要自己抢改名消息前缀，统一依赖前置 `mod.message.hub`（工程：`mod开发\道具Mod消息中枢`），由它集中处理前缀、房主广播、客户端转发和频道分发。
 
 前置声明：
 
@@ -273,7 +273,7 @@ internal static class PatchMyItemEffect
 
 ```xml
 <Reference Include="ModMessageHub">
-  <HintPath>..\..\MOD消息中枢\MOD消息中枢\ModMessageHub.dll</HintPath>
+  <HintPath>..\..\道具Mod消息中枢\道具Mod消息中枢\ModMessageHub.dll</HintPath>
   <Private>false</Private>
 </Reference>
 ```

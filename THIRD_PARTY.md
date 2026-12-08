@@ -23,7 +23,7 @@
 
 ## 图标
 
-`Mods/兰陵王道具/item_icon.png` 和 `warning_icon.png` 为项目自制占位图，可自由替换。
+`Mods/兰陵王道具/item_icon.png` 和 `warning_icon.png` 由项目作者本人绘制，不是第三方素材；随仓库按 MIT 许可提供，可自由替换。
 
 ## 许可范围
 

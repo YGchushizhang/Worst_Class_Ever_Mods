@@ -42,6 +42,13 @@
 !mod开发/梁武锋/LiangWufeng/model.jpg
 !mod开发/梁武锋/LiangWufeng/shark_tex.png
 
+# 大肥鱼（上班鱼）模型：作者木子恶魔已同意用于本 MOD 并发布，需标注出处与制作者
+!Mods/大肥鱼学生类型/model.vrm
+!mod开发/大肥鱼/大肥鱼学生类型/model.vrm
+!mod开发/大肥鱼/上班鱼_by_*/VRM/*.vrm
+!mod开发/大肥鱼/上班鱼_by_*/FBX/*.fbx
+!mod开发/大肥鱼/上班鱼_by_*/FBX/texture/*.png
+
 # 第三方音乐/音效
 *.mp3
 *.wav

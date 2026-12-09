@@ -10,7 +10,7 @@
 
 - **梁武锋（梁圣）**：已包含。作者糕冷阿影允许二次配布，但禁止商用、要求完整借物表。详见 [MODEL_LICENSES/梁武锋.md](MODEL_LICENSES/梁武锋.md)。
 - **Claude**：已包含，按 CC BY-NC-SA 4.0 分发，署名为 SheepyLord / ZipZipPipe 及相关作者。详见 [MODEL_LICENSES/Claude.md](MODEL_LICENSES/Claude.md)。
-- **大肥鱼**：作者木子恶魔的配布规则明确禁止二次配布，因此仓库只放下载链接，**未包含模型**。
+- **大肥鱼（上班鱼）**：已包含。作者木子恶魔已在模之屋评论区同意用于本 MOD，要求发布后标注出处与制作者、禁止商用。详见 [MODEL_LICENSES/大肥鱼.md](MODEL_LICENSES/大肥鱼.md)。
 - **奶龙 / 凑企鹅 / 牢大**：没有作者许可文件，因此**未包含**。
 
 未包含模型的补齐方式见 [MODELS.md](MODELS.md)。

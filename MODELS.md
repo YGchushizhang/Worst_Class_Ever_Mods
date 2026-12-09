@@ -20,13 +20,21 @@
 - 仓库包含运行所需文件：`claude.mesh`、`claude_tex0.png` ~ `claude_tex7.png`，以及开发目录中的绑定文件和贴图。
 - 完整授权与署名见 [MODEL_LICENSES/Claude.md](MODEL_LICENSES/Claude.md)。
 
+### 大肥鱼（`Mods/大肥鱼学生类型`）
+
+- 模型：蓝色大肥鱼 上班版（肥鱼克）
+- 作者：木子恶魔 / MZEM
+- 下载页：https://www.aplaybox.com/details/model/GEpblLG297r7
+- 授权：作者已在模之屋评论区同意用于本 MOD，要求发布后标注出处与制作者。
+- 仓库包含 `model.vrm` 运行文件，开发目录含作者原始 VRM、FBX 与贴图。
+- 完整授权与借物表见 [MODEL_LICENSES/大肥鱼.md](MODEL_LICENSES/大肥鱼.md)。
+
 ## 仅提供链接、未包含的模型
 
 以下模型因作者条款或缺少明确许可，**未随仓库分发**。请自行从原作者处获取并放到对应目录，不要提交回仓库。
 
 | MOD | 来源 / 下载 | 未包含原因 | 需要放到 MOD 目录的文件 |
 | --- | --- | --- | --- |
-| `Mods/大肥鱼学生类型` | 模之屋「蓝色大肥鱼 上班版」by 木子恶魔 / MZEM：https://www.aplaybox.com/details/model/GEpblLG297r7 | 作者页面写明**禁止二次配布**，不允许把模型文件再次上传/分享 | `model.vrm` |
 | `Mods/奶龙` | 本地 `我是奶龙.blend` / 模之屋来源 | 没有作者许可文件，无法确认再分发权限 | `nailong.vrm`、`textures/` 目录 |
 | `Mods/凑企鹅` | 本地 `penguin.vrm` / 模之屋来源 | 没有作者许可文件，无法确认再分发权限 | `penguin.vrm`、`凑企鹅建模/` 目录、`音效/` 目录 |
 | `Mods/牢大` | 社区素材 | 图片/音频来源不明，无法确认再分发权限 | `牢大.png`、`牢大隐藏款.png`、`*.wav` |

@@ -1,0 +1,11 @@
+{
+  "id": "weather.broadcast",
+  "name": "天气广播",
+  "description": "操场广播柱在学生切歌时按概率改播本文件夹里的 MP3（默认初始音乐不受影响，课前照常播原曲）。联机时由房主决定歌曲并通过网络同步，所有装本 mod 的玩家听到同一首（未装 mod 的玩家仍听原曲）。把歌曲直接放进本文件夹或其任意子文件夹（如「音效」）即可，也可在 config.json 的 musicFolder 里指定其他文件夹。",
+  "author": "local",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "assembly": "WeatherBroadcast.dll",
+  "entryType": "WeatherBroadcast.ModEntry",
+  "tags": ["audio"]
+}

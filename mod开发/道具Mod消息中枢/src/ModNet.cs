@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using HarmonyLib;
 using Mirror;
 using UnityEngine;
@@ -8,28 +7,70 @@ using UnityEngine;
 namespace ModMessageHub
 {
     /// <summary>
+    /// 中枢自己的网络消息。不再借用游戏的改名消息，避免和其它 MOD 的前缀冲突、
+    /// 也避免各 MOD 对 OnSetNameRequest/OnSetNameResponse 的 Prefix 互相干扰。
+    /// </summary>
+    public struct ModHubMessage : NetworkMessage
+    {
+        public byte Kind;
+        public string Channel;
+        public string Payload;
+        public ulong Sender;
+    }
+
+    /// <summary>
     /// 所有 MOD 共用的消息通道。
-    /// 底层复用游戏的改名消息，前缀由本前置独占，其它 MOD 不再各自定义前缀。
+    /// 底层使用 Mirror 自定义 NetworkMessage（与「牢大」「遥控器」等 MOD 相同的做法）。
     ///
     /// 频道名建议直接使用调用方 mod id，例如 "lanling.stealth"。
     /// 回调签名：Action&lt;发送者 UID, 负载字符串&gt;。
     /// </summary>
     public static class ModNet
     {
-        // 独占前缀：4 个零宽连接符（ZWJ）
-        // 不要使用 ZWSP/ZWJ 的其它组合，避免和已安装 MOD 的 StartsWith 判断冲突
-        private const string Magic = "\u200D\u200D\u200D\u200D";
-        private const string ProtocolVersion = "1";
-
-        private const char KindBroadcast = 'B'; // 房主 -> 所有客户端
-        private const char KindToHost = 'H';    // 客户端 -> 房主
-        private const char KindRelay = 'R';     // 客户端 -> 房主 -> 所有客户端
+        private const byte KindBroadcast = 1; // 房主 -> 所有客户端
+        private const byte KindToHost = 2;    // 客户端 -> 房主
+        private const byte KindRelay = 3;     // 客户端 -> 房主 -> 所有客户端
 
         private const int MaxChannelLength = 64;
         private const int MaxPayloadLength = 8192;
 
         private static readonly Dictionary<string, Action<ulong, string>> Listeners =
             new Dictionary<string, Action<ulong, string>>(StringComparer.Ordinal);
+
+        private static bool initialized;
+
+        static ModNet()
+        {
+            // 本 MOD 自带序列化，不依赖 Mirror Weaver
+            Writer<ModHubMessage>.write = WriteMessage;
+            Reader<ModHubMessage>.read = ReadMessage;
+        }
+
+        /// <summary>注册网络消息处理器。可重复调用。</summary>
+        public static void Initialize()
+        {
+            if (initialized)
+            {
+                return;
+            }
+            try
+            {
+                NetworkClient.RegisterHandler<ModHubMessage>(OnClientMessage, false);
+                NetworkServer.RegisterHandler<ModHubMessage>(OnServerMessage, false);
+                initialized = true;
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError("[MOD消息中枢] 注册网络消息失败：" + ex);
+            }
+        }
+
+        /// <summary>重新注册（每局联机开始、游戏清空 Handler 之后调用）。</summary>
+        internal static void ReRegister()
+        {
+            initialized = false;
+            Initialize();
+        }
 
         /// <summary>注册频道监听。同一频道可以注册多个回调。</summary>
         public static void Register(string channel, Action<ulong, string> handler)
@@ -69,13 +110,12 @@ namespace ModMessageHub
             }
         }
 
-        /// <summary>房主广播给所有客户端，同时触发本机监听。客户端误调时会转为 SendToAll。</summary>
+        /// <summary>房主广播给所有客户端，同时触发本机监听。客户端误调时会转为转发。</summary>
         public static void Broadcast(string channel, string payload)
         {
             payload = payload ?? string.Empty;
-            if (!IsValidChannel(channel) || payload.Length > MaxPayloadLength)
+            if (!Validate(channel, payload))
             {
-                Debug.LogError("[MOD消息中枢] 非法广播：" + channel);
                 return;
             }
             if (!TryGetSession(out bool isHost))
@@ -90,16 +130,15 @@ namespace ModMessageHub
                 return;
             }
             Dispatch(LocalUid(), channel, payload);
-            SendToServer(KindRelay, channel, payload);
+            SendToServer(KindRelay, channel, LocalUid(), payload);
         }
 
         /// <summary>客户端发给房主（只在房主本机触发监听，不转发）。</summary>
         public static void SendToHost(string channel, string payload)
         {
             payload = payload ?? string.Empty;
-            if (!IsValidChannel(channel) || payload.Length > MaxPayloadLength)
+            if (!Validate(channel, payload))
             {
-                Debug.LogError("[MOD消息中枢] 非法消息：" + channel);
                 return;
             }
             if (!TryGetSession(out bool isHost))
@@ -112,16 +151,15 @@ namespace ModMessageHub
                 Dispatch(LocalUid(), channel, payload);
                 return;
             }
-            SendToServer(KindToHost, channel, payload);
+            SendToServer(KindToHost, channel, LocalUid(), payload);
         }
 
         /// <summary>发给所有人（含自己），房主负责转发。</summary>
         public static void SendToAll(string channel, string payload)
         {
             payload = payload ?? string.Empty;
-            if (!IsValidChannel(channel) || payload.Length > MaxPayloadLength)
+            if (!Validate(channel, payload))
             {
-                Debug.LogError("[MOD消息中枢] 非法消息：" + channel);
                 return;
             }
             if (!TryGetSession(out bool isHost))
@@ -137,66 +175,68 @@ namespace ModMessageHub
                 return;
             }
             Dispatch(LocalUid(), channel, payload);
-            SendToServer(KindRelay, channel, payload);
+            SendToServer(KindRelay, channel, LocalUid(), payload);
         }
 
-        /// <summary>服务端处理客户端发来的消息；返回 true 表示已消费。</summary>
-        internal static bool TryHandleServerRequest(NetworkConnectionToClient connection, SetNameRequest_C2S request)
+        private static bool Validate(string channel, string payload)
         {
-            if (!TryDecode(request.Name, out char kind, out string channel, out ulong _, out string payload))
+            if (!IsValidChannel(channel) || payload.Length > MaxPayloadLength)
             {
-                // 带中枢前缀但格式不对（多半是版本不一致），消费掉，避免被当成改名
-                return IsHubEnvelope(request.Name);
-            }
-            if (kind != KindToHost && kind != KindRelay)
-            {
+                Debug.LogError("[MOD消息中枢] 非法消息：" + channel);
                 return false;
             }
-            if (!IsValidChannel(channel) || payload == null || payload.Length > MaxPayloadLength)
-            {
-                return true;
-            }
+            return true;
+        }
 
-            ulong sender = 0uL;
+        private static void OnClientMessage(ModHubMessage message)
+        {
+            // 房主本机已经直接派发过，忽略发给自己本地连接的回声
+            if (NetworkServer.active)
+            {
+                return;
+            }
+            if (message.Kind != KindBroadcast && message.Kind != KindRelay)
+            {
+                return;
+            }
+            if (string.IsNullOrEmpty(message.Channel)
+                || !IsValidChannel(message.Channel)
+                || message.Payload == null
+                || message.Payload.Length > MaxPayloadLength)
+            {
+                return;
+            }
+            Dispatch(message.Sender, message.Channel, message.Payload);
+        }
+
+        private static void OnServerMessage(NetworkConnectionToClient connection, ModHubMessage message)
+        {
+            if (message.Kind != KindToHost && message.Kind != KindRelay)
+            {
+                return;
+            }
+            if (string.IsNullOrEmpty(message.Channel)
+                || !IsValidChannel(message.Channel)
+                || message.Payload == null
+                || message.Payload.Length > MaxPayloadLength)
+            {
+                return;
+            }
+            ulong sender = message.Sender;
             if (MonoSingletonT<RoomManager>.IsSingletonActive())
             {
-                sender = MonoSingletonT<RoomManager>.Instance.GetPlayerUIDByConnection(connection);
+                ulong byConnection = MonoSingletonT<RoomManager>.Instance.GetPlayerUIDByConnection(connection);
+                if (byConnection != 0uL)
+                {
+                    sender = byConnection;
+                }
             }
-            if (sender == 0uL)
+            Dispatch(sender, message.Channel, message.Payload);
+            if (message.Kind == KindRelay)
             {
-                sender = request.UID;
+                message.Sender = sender;
+                SendToClients(message.Kind, message.Channel, sender, message.Payload);
             }
-
-            Dispatch(sender, channel, payload);
-            if (kind == KindRelay
-                && MonoSingletonT<RoomManager>.IsSingletonActive())
-            {
-                SetNameResponse_S2C message = default;
-                message.UID = ulong.MaxValue;
-                message.Name = Encode(KindRelay, channel, sender, payload);
-                Room room = MonoSingletonT<RoomManager>.Instance.CurrentRoom;
-                room?.BroadcastAllExcept(message, connection, includeHost: false);
-            }
-            return true;
-        }
-
-        /// <summary>客户端处理房主广播；返回 true 表示已消费。</summary>
-        internal static bool TryHandleClientResponse(SetNameResponse_S2C response)
-        {
-            if (!TryDecode(response.Name, out char kind, out string channel, out ulong sender, out string payload))
-            {
-                return IsHubEnvelope(response.Name);
-            }
-            if (kind != KindBroadcast && kind != KindRelay)
-            {
-                return false;
-            }
-            if (!IsValidChannel(channel) || payload == null || payload.Length > MaxPayloadLength)
-            {
-                return true;
-            }
-            Dispatch(sender, channel, payload);
-            return true;
         }
 
         private static void Dispatch(ulong sender, string channel, string payload)
@@ -215,11 +255,6 @@ namespace ModMessageHub
             }
         }
 
-        private static bool IsHubEnvelope(string name)
-        {
-            return !string.IsNullOrEmpty(name) && name.StartsWith(Magic, StringComparison.Ordinal);
-        }
-
         private static bool IsValidChannel(string channel)
         {
             if (string.IsNullOrEmpty(channel) || channel.Length > MaxChannelLength)
@@ -234,43 +269,6 @@ namespace ModMessageHub
                     return false;
                 }
             }
-            return true;
-        }
-
-        private static string Encode(char kind, string channel, ulong sender, string payload)
-        {
-            return Magic + ProtocolVersion + "|" + kind + "|" + channel + "|"
-                + sender.ToString(CultureInfo.InvariantCulture) + "|" + payload;
-        }
-
-        private static bool TryDecode(string name, out char kind, out string channel, out ulong sender, out string payload)
-        {
-            kind = '\0';
-            channel = null;
-            sender = 0uL;
-            payload = null;
-            if (string.IsNullOrEmpty(name))
-            {
-                return false;
-            }
-            string header = Magic + ProtocolVersion + "|";
-            if (!name.StartsWith(header, StringComparison.Ordinal))
-            {
-                return false;
-            }
-            string body = name.Substring(header.Length);
-            string[] parts = body.Split(new[] { '|' }, 4);
-            if (parts.Length != 4 || parts[0].Length != 1)
-            {
-                return false;
-            }
-            kind = parts[0][0];
-            channel = parts[1];
-            if (!ulong.TryParse(parts[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out sender))
-            {
-                return false;
-            }
-            payload = parts[3];
             return true;
         }
 
@@ -292,46 +290,71 @@ namespace ModMessageHub
                 : 0uL;
         }
 
-        private static void SendToClients(char kind, string channel, ulong sender, string payload)
+        private static void SendToClients(byte kind, string channel, ulong sender, string payload)
         {
-            if (!MonoSingletonT<RoomManager>.IsSingletonActive())
+            if (!NetworkServer.active)
             {
                 return;
             }
-            SetNameResponse_S2C message = default;
-            message.UID = ulong.MaxValue;
-            message.Name = Encode(kind, channel, sender, payload);
-            MonoSingletonT<RoomManager>.Instance.BroadcastToAllExceptHost(message);
+            NetworkServer.SendToAll(new ModHubMessage
+            {
+                Kind = kind,
+                Channel = channel,
+                Payload = payload,
+                Sender = sender,
+            });
         }
 
-        private static void SendToServer(char kind, string channel, string payload)
+        private static void SendToServer(byte kind, string channel, ulong sender, string payload)
         {
-            if (!MonoSingletonT<RoomManager>.IsSingletonActive())
+            if (!NetworkClient.active)
             {
                 return;
             }
-            SetNameRequest_C2S request = default;
-            request.UID = LocalUid();
-            request.Name = Encode(kind, channel, request.UID, payload);
-            MonoSingletonT<RoomManager>.Instance.SendToServer(request);
+            NetworkClient.Send(new ModHubMessage
+            {
+                Kind = kind,
+                Channel = channel,
+                Payload = payload,
+                Sender = sender,
+            });
+        }
+
+        private static void WriteMessage(NetworkWriter writer, ModHubMessage message)
+        {
+            writer.WriteByte(message.Kind);
+            writer.WriteString(message.Channel ?? string.Empty);
+            writer.WriteString(message.Payload ?? string.Empty);
+            writer.WriteVarULong(message.Sender);
+        }
+
+        private static ModHubMessage ReadMessage(NetworkReader reader)
+        {
+            ModHubMessage message = default;
+            message.Kind = reader.ReadByte();
+            message.Channel = reader.ReadString();
+            message.Payload = reader.ReadString();
+            message.Sender = reader.ReadVarULong();
+            return message;
         }
     }
 
-    [HarmonyPatch(typeof(RoomMessageHandler), "OnSetNameRequest")]
-    internal static class PatchSetNameRequest
+    /// <summary>每局联机开始时游戏会重新注册自己的消息 Handler，这里跟上重新注册中枢的处理器。</summary>
+    [HarmonyPatch(typeof(RoomMessageHandler), "RegisterClientMessageHandlers")]
+    internal static class PatchHubRegisterClientHandlers
     {
-        private static bool Prefix(NetworkConnectionToClient connectionToClient, SetNameRequest_C2S request)
+        private static void Postfix()
         {
-            return !ModNet.TryHandleServerRequest(connectionToClient, request);
+            ModNet.ReRegister();
         }
     }
 
-    [HarmonyPatch(typeof(RoomMessageHandler), "OnSetNameResponse")]
-    internal static class PatchSetNameResponse
+    [HarmonyPatch(typeof(RoomMessageHandler), "RegisterServerMessageHandlers")]
+    internal static class PatchHubRegisterServerHandlers
     {
-        private static bool Prefix(SetNameResponse_S2C response)
+        private static void Postfix()
         {
-            return !ModNet.TryHandleClientResponse(response);
+            ModNet.ReRegister();
         }
     }
 }

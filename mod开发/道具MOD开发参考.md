@@ -309,9 +309,10 @@ ModNet.SendToAll(channel, payload);   // 客户端 -> 所有人（房主负责�
 - 联机双方都必须安装前置和对应 MOD，否则依赖检查会阻止加载。
 
 为什么必须集中管理：
-- 游戏现有的改名消息被多个 MOD 借用。部分 MOD 的 `IsModMessage` 只判断 `name.StartsWith(两字符前缀)`，任何以该前缀开头的更长消息都会被它直接消费。
-- 例如凑企鹅使用两个 `\u200C` 前缀，之前用三个 `\u200C` 的 MOD 在客户端会被它吞掉，表现就是“只有房主本地生效，其他客户端完全收不到”。
-- 前置独占 4 个 `\u200D`（ZWJ）前缀；新 MOD 不要再自定义 ZWJ 前缀，也不要绕开前置直接改 `SetNameResponse_S2C`。
+- 底层不再借用游戏的改名消息，而是使用前置自己的 Mirror 自定义 `NetworkMessage`（与「牢大」「遥控器」等 MOD 相同的做法），序列化由前置手写，不依赖 Mirror Weaver。
+- 早期版本借用改名消息时，部分 MOD 的 `IsModMessage` 只判断 `name.StartsWith(两字符前缀)`，会把以该前缀开头的更长消息吞掉，表现为“只有房主本地生效，其他客户端完全收不到”。自定义 NetworkMessage 没有这个问题，也不需要再抢零宽字符前缀。
+- 新 MOD 不要再绕开前置去改 `OnSetNameRequest`/`OnSetNameResponse` 做自定义同步，统一走 `ModNet`。
+- 每局开始游戏会重新注册自己的消息 Handler；前置已挂 `RoomMessageHandler.RegisterClientMessageHandlers` / `RegisterServerMessageHandlers` 的 Postfix 自动重注册，调用方无需关心。
 
 ---
 
